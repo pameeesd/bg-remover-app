@@ -1,0 +1,24 @@
+# Entorno virtual
+venv/
+env/
+.venv
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+
+# Modelos y cachés descargados de rembg / ONNX
+.u2net/
+*.onnx
+
+# Archivos de imágenes temporales
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.ico
+
+# Archivos de sistema / IDE
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BG Studio HD | Removedor de Fondos Local en Alta Resolución</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-gradient-overlay"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon"><i class="fa-solid fa-scissors"></i></div>
+                <div>
+                    <h1>BG Studio HD</h1>
+                    <p class="subtitle">Eliminación de Fondos con IA en Calidad y Resolución 100% Original</p>
+                </div>
+            </div>
+            <div class="badge-hd"><i class="fa-solid fa-bolt"></i> Modo Ultrarrápido (1-2s)</div>
+        </header>
+
+        <!-- Main Card -->
+        <main class="main-card">
+
+            <!-- Options Grid -->
+            <div class="mode-options">
+                <label for="modelSelect"><i class="fa-solid fa-gauge-high"></i> Modo de Velocidad del Modelo:</label>
+                <select id="modelSelect" class="custom-select-small">
+                    <option value="u2netp" selected>⚡ Ultrarrápido (Recomendado ~1-2 segundos)</option>
+                    <option value="u2net">🎯 Alta Precisión (Detalle Máximo ~5-8 segundos)</option>
+                </select>
+            </div>
+
+            <!-- Dropzone / Image Upload -->
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-content">
+                    <i class="fa-solid fa-image drop-icon"></i>
+                    <p class="drop-title">Arrastra tu imagen aquí o haz clic para explorar</p>
+                    <p class="drop-subtitle">Soporta imágenes JPG, PNG, WEBP (Hasta resolución 4K)</p>
+                </div>
+                <input type="file" id="imageInput" accept="image/png, image/jpeg, image/webp" class="file-input-hidden">
+            </div>
+
+            <!-- Loading Spinner State -->
+            <div id="loadingCard" class="loading-card hidden">
+                <div class="spinner-large"></div>
+                <p class="loading-title">Procesando imagen con IA local...</p>
+                <p class="loading-subtitle">Manteniendo resolución y nitidez original. Por favor espera un momento.</p>
+            </div>
+
+            <!-- Comparison & Preview Result Card -->
+            <div id="resultCard" class="result-card hidden">
+                <div class="result-header">
+                    <div class="result-title">
+                        <i class="fa-solid fa-circle-check check-icon"></i>
+                        <span>¡Fondo Eliminado con Éxito!</span>
+                    </div>
+                    <button id="resetBtn" class="btn-secondary"><i class="fa-solid fa-arrow-rotate-left"></i> Procesar Otra Imagen</button>
+                </div>
+
+                <!-- Preview Grid (Original vs Result) -->
+                <div class="preview-grid">
+                    <div class="preview-box">
+                        <div class="preview-label">Imagen Original</div>
+                        <div class="img-container">
+                            <img id="originalImg" src="" alt="Imagen Original">
+                        </div>
+                    </div>
+                    <div class="preview-box">
+                        <div class="preview-label">Fondo Eliminado (Transparente)</div>
+                        <div class="img-container checkerboard-bg">
+                            <img id="resultImg" src="" alt="Resultado Sin Fondo">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Actions -->
+                <div class="download-actions">
+                    <button id="downloadPngBtn" class="btn-download-png">
+                        <i class="fa-solid fa-download"></i> Descargar PNG Transparente (Calidad HD)
+                    </button>
+                    <button id="downloadIcoBtn" class="btn-download-ico">
+                        <i class="fa-solid fa-shapes"></i> Descargar Icono de Windows (.ico)
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>BG Studio HD &bull; Modelo de IA u2netp / rembg &bull; 100% Local, Gratuito e Ilimitado</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
